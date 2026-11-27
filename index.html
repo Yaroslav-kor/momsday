@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Днём матери — стена наших мам</title>
+<meta name="description" content="Стена фотографий наших мам с тёплыми словами от детей. С Днём матери!">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a84a2e' d='M16 28C9 22.5 3 17.6 3 11.4 3 7.2 6.2 4 10.2 4c2.4 0 4.5 1.2 5.8 3.1C17.3 5.2 19.4 4 21.8 4 25.8 4 29 7.2 29 11.4c0 6.2-6 11.1-13 16.6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: oklch(0.952 0.013 88);
+  --paper-2: oklch(0.928 0.018 85);
+  --ink: oklch(0.17 0.012 62);
+  --ink-2: oklch(0.40 0.015 70);
+  --accent: oklch(0.60 0.155 38);
+  --accent-deep: oklch(0.50 0.14 38);
+  --gold: oklch(0.79 0.115 85);
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font:16px/1.65 var(--font-sans);
+  color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+header,main,footer{position:relative;z-index:1}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent-deep);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+/* ---------- ШАПКА ---------- */
+.hero{padding:clamp(48px,8vh,96px) 0 8px;text-align:center}
+.hero .kicker{
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;
+  color:var(--accent-deep);margin-bottom:20px;
+}
+.hero h1{
+  font-family:var(--font-serif);font-weight:500;
+  font-size:clamp(48px,8vw,104px);line-height:1;letter-spacing:-0.015em;
+}
+.hero h1 em{font-style:italic;color:var(--accent-deep)}
+.hero .sub{
+  margin:24px auto 0;max-width:46ch;color:var(--ink-2);
+  font-size:clamp(15px,1.5vw,18px);
+}
+.hero .hint{
+  margin-top:18px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-2);
+}
+
+/* ---------- СТЕНА ---------- */
+.wall{padding:clamp(36px,5vh,56px) 0 24px}
+.grid{
+  display:block;columns:3;column-gap:clamp(14px,2vw,24px);
+}
+@media (max-width:1023px){.grid{columns:2}}
+@media (max-width:559px){.grid{columns:1}}
+
+.tile{
+  position:relative;display:block;width:100%;
+  margin:0 0 clamp(14px,2vw,24px);break-inside:avoid;
+  border:0;border-radius:16px;overflow:hidden;
+  background:var(--paper-2);cursor:pointer;padding:0;
+  box-shadow:0 14px 34px -20px color-mix(in oklch, var(--ink) 45%, transparent);
+  opacity:0;transform:translateY(18px);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1);
+}
+.tile.is-in{opacity:1;transform:none}
+.tile img{
+  width:100%;height:auto;display:block;
+  transition:transform .6s cubic-bezier(.2,.8,.3,1);
+}
+.tile:hover img,.tile.is-open img,.tile:focus-visible img{transform:scale(1.04)}
+.tile__veil{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:22px;text-align:left;
+  background:linear-gradient(to top, color-mix(in oklch, var(--ink) 88%, transparent) 0%, color-mix(in oklch, var(--ink) 45%, transparent) 45%, transparent 75%);
+  opacity:0;transition:opacity .35s ease;
+}
+.tile:hover .tile__veil,.tile.is-open .tile__veil,.tile:focus-visible .tile__veil{opacity:1}
+.tile__name{
+  font-family:var(--font-serif);font-weight:600;
+  font-size:clamp(22px,2.4vw,30px);line-height:1.1;color:oklch(0.97 0.01 88);
+}
+.tile__phrase{
+  margin-top:8px;font-size:15px;line-height:1.5;
+  color:oklch(0.90 0.015 85);
+}
+.tile__from{
+  margin-top:10px;font-family:var(--font-mono);font-size:11.5px;
+  letter-spacing:.05em;color:var(--gold);
+}
+@media (max-width:559px){
+  .tile__veil{padding:18px}
+  .tile__name{font-size:24px}
+  .tile__phrase{font-size:15px}
+}
+
+/* ---------- ФИНАЛЬНАЯ СТРОКА ---------- */
+.finale{padding:clamp(56px,9vh,110px) 0 40px;text-align:center}
+.finale h2{
+  font-family:var(--font-serif);font-weight:500;
+  font-size:clamp(32px,5vw,64px);line-height:1.1;letter-spacing:-0.01em;
+  max-width:20ch;margin:0 auto;
+}
+.finale h2 em{font-style:italic;color:var(--accent-deep)}
+.finale .sign{
+  margin-top:26px;font-family:var(--font-mono);font-size:13px;color:var(--accent-deep);
+}
+footer{padding:28px 0 36px}
+footer .row{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:12px;color:var(--ink-2);
+  border-top:1px solid color-mix(in oklch, var(--ink) 14%, transparent);
+  padding-top:24px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .tile{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <p class="kicker" id="kicker">// с любовью от нашего класса</p>
+  <h1>С Днём <em>матери</em></h1>
+  <p class="sub">Это наши мамы — самые тёплые, самые терпеливые, самые любимые. У каждой здесь есть пара слов от её ребёнка.</p>
+  <p class="hint">наведите курсор или коснитесь фотографии</p>
+</header>
+
+<main class="wall wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="finale wrap">
+  <h2>Мамы, спасибо, что <em>вы у нас есть</em></h2>
+  <p class="sign" id="sign">с Днём матери · с любовью, ваш класс</p>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>сделано руками класса информатиков</span>
+  </div>
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
